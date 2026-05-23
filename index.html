@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My love!</title>
+    <style>
+      /* 1. Reset & Layout */
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #000; /* Black background */
+        overflow: hidden; /* Prevent scrolling */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* 2. The Text Container */
+      #text-canvas {
+        width: 100vw; /* 100% Viewport Width */
+        height: 100vh; /* 100% Viewport Height */
+
+        /* TYPOGRAPHY - RESPONSIVE SETTINGS */
+        font-family: "Courier New", Courier, monospace;
+        font-weight: 900; /* Boldest possible */
+        text-align: justify; /* Blocks out the text nicely */
+        word-break: break-all; /* Breaks long words to fill gaps */
+
+        /* Default for Desktop */
+        font-size: 10px;
+        line-height: 0.8;
+        letter-spacing: -1px; /* Squeeze letters for density */
+
+        /* IMAGE MASKING MAGIC */
+        background-image: url("me.jpg");
+
+        /* 'cover' = Fill screen completely (may crop edges)
+           '100% 100%' = Fill screen completely (may stretch face) */
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+
+        /* Clip Text */
+        -webkit-background-clip: text;
+        background-clip: text;
+
+        /* Text Color */
+        color: transparent;
+
+        /* Filters for Detail */
+        filter: grayscale(100%) contrast(140%) brightness(110%);
+      }
+
+      /* 3. Responsive Adjustments for Mobile */
+      @media (max-width: 768px) {
+        #text-canvas {
+          font-size: 7px; /* Smaller text on mobile for better resolution */
+          line-height: 0.75;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="text-canvas"></div>
+
+    <script>
+      // --- CONFIGURATION ---
+      // Paste your long love letter inside the backticks `` below.
+      const myLoveLetter = `I hear voices singing songs in the street and I know that we won't be going home for so long. I love this feeling and right now I wish you were here with me. Cause right now everything is new to me. Lights go down, and the night is calling to me. `;
+
+      // --- THE AUTO-FILL SCRIPT ---
+      function fillScreenWithText() {
+        const container = document.getElementById("text-canvas");
+
+        // 1. Calculate the area of the screen
+        const screenWidth = window.innerWidth;
+        const screenHeight = window.innerHeight;
+
+        // 2. Estimate characters needed
+        // (This logic ensures we have enough text regardless of screen size)
+        // A 10px font is roughly 6px wide and 8px tall.
+        const estimatedCharArea = 40;
+        const totalPixels = screenWidth * screenHeight;
+        const charsNeeded = Math.floor((totalPixels / estimatedCharArea) * 1.5); // 1.5x buffer to be safe
+
+        // 3. Build the text string
+        let fullString = "";
+        while (fullString.length < charsNeeded) {
+          fullString += myLoveLetter + " ";
+        }
+
+        // 4. Inject into HTML
+        container.innerText = fullString;
+      }
+
+      // Run on load
+      fillScreenWithText();
+
+      // Run whenever the user resizes the window (responsive!)
+      window.addEventListener("resize", fillScreenWithText);
+    </script>
+  </body>
+</html>
